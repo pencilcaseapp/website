@@ -6,7 +6,7 @@ import {
   getHelpArticlePage,
   stripMarkdown,
 } from '~/utils/help.server';
-import { pageMeta } from '~/utils/meta';
+import { pageMeta, pageTitle } from '~/utils/meta';
 import type { Route } from './+types/help-article';
 
 export function loader({ params }: Route.LoaderArgs) {
@@ -22,13 +22,13 @@ export function loader({ params }: Route.LoaderArgs) {
 
 export function meta({ loaderData }: Route.MetaArgs) {
   if (!loaderData) {
-    return [{ title: 'Help – pencil case' }];
+    return [{ title: pageTitle('Help') }];
   }
 
   const { article, description } = loaderData;
 
   return pageMeta({
-    title: `${article.question} – pencil case`,
+    title: pageTitle(article.question),
     description,
     path: href('/help/:slug', { slug: article.slug }),
   });

@@ -1,5 +1,11 @@
 import { describe, expect, it } from 'vitest';
-import { homeStructuredData, pageMeta } from './meta';
+import { homeStructuredData, pageMeta, pageTitle } from './meta';
+
+describe('pageTitle', () => {
+  it('puts our name behind the name of the page', () => {
+    expect(pageTitle('Help')).toBe('Help – pencil case');
+  });
+});
 
 describe('pageMeta', () => {
   const meta = pageMeta({

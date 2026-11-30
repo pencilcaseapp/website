@@ -1,9 +1,9 @@
 import { TermsOfUse } from '~/components/terms-of-use/terms-of-use';
 import { PageLayout } from '~/components/page-layout/page-layout';
-import { pageMeta } from '~/utils/meta';
+import { pageMeta, pageTitle } from '~/utils/meta';
 
 export const meta = () => pageMeta({
-  title: 'Terms of Use – pencil case',
+  title: pageTitle('Terms of Use'),
   description:
     'The terms for using pencil case and buying Pro.',
   path: '/terms',
