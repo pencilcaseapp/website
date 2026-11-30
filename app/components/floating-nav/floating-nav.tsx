@@ -4,11 +4,10 @@ import { useActiveSection } from '~/hooks/use-active-section';
 import { useScrolledPast } from '~/hooks/use-scrolled-past';
 import { Button } from '~/ui/button/button';
 import { NavLink } from '~/ui/nav-link/nav-link';
+import { stagger } from '~/utils/stagger';
 
 const SHOW_AFTER = 140;
 const CUT_ABOVE = 80;
-
-const stagger = (index: number) => ({ '--i': index }) as React.CSSProperties;
 
 /**
  * The section links and Sign in, dropping in as a floating bar once the

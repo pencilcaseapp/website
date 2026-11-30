@@ -5,6 +5,7 @@ import { Link, useNavigate } from 'react-router';
 import { APP_URL, NAV_ITEMS } from '~/constants/links';
 import { Button } from '~/ui/button/button';
 import { Logo } from '~/ui/logo/logo';
+import { stagger } from '~/utils/stagger';
 
 const BAR = 'fixed bottom-6 left-1/2 grid w-max max-w-[calc(100vw-2rem)] -translate-x-1/2 auto-cols-fr grid-flow-col items-center gap-2';
 
@@ -31,8 +32,6 @@ const STAGGERED = classNames(
   'group-data-starting-style:translate-y-7',
   'group-data-starting-style:opacity-0 motion-reduce:transition-none',
 );
-
-const stagger = (index: number) => ({ '--i': index }) as React.CSSProperties;
 
 /**
  * Below `md` the navigation lives in a sheet behind a Menu button, which
