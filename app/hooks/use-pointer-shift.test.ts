@@ -5,13 +5,20 @@ import { usePointerShift } from './use-pointer-shift';
 function mockPointer(matches: boolean) {
   vi.spyOn(window, 'matchMedia')
     .mockReturnValue({ matches } as MediaQueryList);
+  vi.stubGlobal('requestAnimationFrame', (callback: FrameRequestCallback) => {
+    callback(0);
+    return 0;
+  });
 }
 
 function movePointerTo(clientX: number) {
   window.dispatchEvent(new PointerEvent('pointermove', { clientX }));
 }
 
-afterEach(() => vi.restoreAllMocks());
+afterEach(() => {
+  vi.restoreAllMocks();
+  vi.unstubAllGlobals();
+});
 
 describe('usePointerShift', () => {
   it('follows the pointer, up to the maximum shift', () => {
