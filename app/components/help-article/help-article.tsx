@@ -4,13 +4,10 @@ import type { Root } from 'mdast';
 import type { HelpArticleLink, HelpSectionInfo } from '~/constants/help';
 import { HELP_HREF } from '~/constants/links';
 import { Container } from '~/ui/container/container';
+import { FOCUS_RING } from '~/ui/focus-ring/focus-ring';
 import { helpArticleMarkdownHref } from '~/utils/help';
 import { WRITE_TO_US_ID } from '../help/help';
-import {
-  FOCUS_RING,
-  HelpArticleList,
-  RowArrow,
-} from '../help/help-article-list';
+import { HelpArticleList, RowArrow } from '../help/help-article-list';
 import { HelpMarkdown } from './help-markdown';
 
 const Breadcrumb: React.FC<{ section: HelpSectionInfo }> = ({ section }) => {

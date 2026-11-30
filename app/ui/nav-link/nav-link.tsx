@@ -1,5 +1,6 @@
 import classNames from 'classnames';
 import type { PolymorphicComponentPropWithRef } from '../polymorphic-types/polymorphic-types';
+import { FOCUS_RING } from '../focus-ring/focus-ring';
 
 export type NavLinkProps<C extends React.ElementType>
   = PolymorphicComponentPropWithRef<
@@ -31,8 +32,7 @@ export function NavLink<C extends React.ElementType = 'a'>({
         isCompact ? 'h-10' : 'h-11',
         'whitespace-nowrap transition-colors duration-200 ease-out',
         'hover:bg-pca-yellow-700 motion-reduce:transition-none',
-        'focus-visible:outline-2 focus-visible:outline-offset-2',
-        'focus-visible:outline-pca-grey-900',
+        FOCUS_RING,
         'after:pointer-events-none after:absolute after:left-1/2',
         'after:top-[calc(100%+0.25rem)] after:-ml-[0.2em] after:size-[0.4em]',
         'after:rounded-full after:bg-current after:opacity-0',

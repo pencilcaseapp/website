@@ -2,11 +2,7 @@ import classNames from 'classnames';
 import { Link } from 'react-router';
 import type { HelpArticleLink } from '~/constants/help';
 import { helpArticleHref } from '~/utils/help';
-
-export const FOCUS_RING = classNames(
-  'focus-visible:outline-2 focus-visible:outline-offset-2',
-  'focus-visible:outline-pca-grey-900',
-);
+import { FOCUS_RING } from '~/ui/focus-ring/focus-ring';
 
 /** The arrow at the end of a link row, darker while the row is hovered. */
 export const RowArrow: React.FC = () => (

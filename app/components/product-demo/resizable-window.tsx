@@ -6,6 +6,7 @@ import { EditorMock, type WindowAction } from '~/ui/editor-mock/editor-mock';
 import { HandNote } from '~/ui/hand-note/hand-note';
 import { Icon } from '~/ui/icon/icon';
 import { LogoMark } from '~/ui/logo/logo-mark';
+import { FOCUS_RING } from '~/ui/focus-ring/focus-ring';
 
 const MIN_WIDTH = 300;
 const FULL_WIDTH = 850;
@@ -250,7 +251,12 @@ export const ResizableWindow: React.FC = () => {
           }}
           onPointerUp={() => (drag.current = null)}
           onPointerCancel={() => (drag.current = null)}
-          className="group absolute top-1/2 left-full -ml-5.5 grid h-24 w-11 -translate-y-1/2 cursor-ew-resize touch-none place-items-center rounded-full focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-pca-grey-900"
+          className={classNames(
+            'group absolute top-1/2 left-full -ml-5.5 grid h-24 w-11',
+            '-translate-y-1/2 cursor-ew-resize touch-none place-items-center',
+            'rounded-full',
+            FOCUS_RING,
+          )}
         >
           <span className="flex size-11 items-center justify-center rounded-full bg-pca-white shadow-[0_0_0_1px_rgb(0_0_0/0.08),0_4px_12px_-2px_rgb(0_0_0/0.2)] transition-[scale] duration-150 ease-out group-hover:scale-105 group-active:scale-[0.96] motion-reduce:transition-none">
             <Icon icon="chevronLeft" className="-mr-1.5 size-5" />
@@ -283,7 +289,10 @@ export const ResizableWindow: React.FC = () => {
             type="button"
             aria-label="Open pencil case"
             onClick={handleOpen}
-            className="group/dock relative block rounded-[0.9rem] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-pca-grey-900"
+            className={classNames(
+              'group/dock relative block rounded-[0.9rem]',
+              FOCUS_RING,
+            )}
           >
             <span className="pointer-events-none absolute bottom-full left-1/2 mb-3 -translate-x-1/2 rounded-md bg-pca-grey-900 px-2 py-1 text-xs font-medium whitespace-nowrap text-pca-white opacity-0 transition-opacity duration-150 ease-out group-hover/dock:opacity-100 motion-reduce:transition-none">
               pencil case

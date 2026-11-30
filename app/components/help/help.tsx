@@ -3,8 +3,9 @@ import { Link } from 'react-router';
 import type { HelpSection } from '~/constants/help';
 import { Container } from '~/ui/container/container';
 import { HandArrowDown } from '~/ui/hand-note/hand-note';
+import { FOCUS_RING } from '~/ui/focus-ring/focus-ring';
 import { ContactForm } from '../contact-form/contact-form';
-import { FOCUS_RING, HelpArticleList } from './help-article-list';
+import { HelpArticleList } from './help-article-list';
 
 /** The id of the form at the end, which the articles link to. */
 export const WRITE_TO_US_ID = 'write-to-us';

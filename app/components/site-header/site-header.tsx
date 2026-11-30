@@ -6,6 +6,7 @@ import { Container } from '~/ui/container/container';
 import { Button } from '~/ui/button/button';
 import { Logo } from '~/ui/logo/logo';
 import { NavLink } from '~/ui/nav-link/nav-link';
+import { FOCUS_RING } from '~/ui/focus-ring/focus-ring';
 
 export interface SiteHeaderProps {
   /** Yellow on the start page, white on the pages behind it. */
@@ -28,14 +29,19 @@ export const SiteHeader: React.FC<SiteHeaderProps> = ({ tone = 'yellow' }) => {
     >
       <a
         href="#main"
-        className="sr-only rounded-lg bg-pca-white px-4 py-3 font-semibold focus-visible:not-sr-only focus-visible:fixed focus-visible:top-4 focus-visible:left-4 focus-visible:z-60 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-pca-grey-900"
+        className={classNames(
+          'sr-only rounded-lg bg-pca-white px-4 py-3 font-semibold',
+          'focus-visible:not-sr-only focus-visible:fixed',
+          'focus-visible:top-4 focus-visible:left-4 focus-visible:z-60',
+          FOCUS_RING,
+        )}
       >
         Skip to content
       </a>
       <Container className="flex h-16 items-center justify-center gap-4 md:justify-between">
         <Link
           to={href('/')}
-          className="rounded-md focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-pca-grey-900"
+          className={classNames('rounded-md', FOCUS_RING)}
         >
           <Logo />
         </Link>

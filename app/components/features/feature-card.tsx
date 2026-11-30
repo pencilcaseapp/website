@@ -3,6 +3,7 @@ import { APP_URL } from '~/constants/links';
 import type { Feature } from '~/constants/features';
 import { Button } from '~/ui/button/button';
 import { Icon } from '~/ui/icon/icon';
+import { FOCUS_RING } from '~/ui/focus-ring/focus-ring';
 import { plausibleEvent } from '~/utils/analytics';
 
 const LOOKS = [
@@ -28,11 +29,6 @@ const LOOKS = [
 // The card's name: as large as the longest one ("Collaborate") can be on
 // a narrow phone without reaching the strip the next card lies over.
 const TITLE = 'type-title text-[clamp(1.25rem,6.4vw,2rem)]';
-
-const FOCUS_RING = classNames(
-  'focus-visible:outline-2 focus-visible:outline-offset-2',
-  'focus-visible:outline-pca-grey-900',
-);
 
 export interface FeatureCardProps {
   feature: Feature;
