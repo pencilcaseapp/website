@@ -1,5 +1,5 @@
 import classNames from 'classnames';
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router';
 import { CONTACT_EMAIL } from '~/constants/links';
 import { useConfig } from '~/hooks/use-config';
@@ -47,18 +47,31 @@ export const SendableForm: React.FC<SendableFormProps> = ({
 }) => {
   const { contactUrl } = useConfig();
   const [state, setState] = useState<SendState>('idle');
+  const shownAt = useRef(0);
+  // A cancellation or withdrawal goes through however it was sent.
+  const trapsSpam = form === 'message';
   const isSending = state === 'sending';
   const isSent = state === 'sent';
+
+  useEffect(() => {
+    shownAt.current = performance.now();
+  }, []);
 
   async function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
     setState('sending');
 
+    // The app takes a message sent faster than a person could write it
+    // for spam, like one with the hidden `website` field filled in.
+    const body = new FormData(event.currentTarget);
+
+    if (trapsSpam) {
+      const elapsed = performance.now() - shownAt.current;
+      body.set('elapsed', String(Math.round(elapsed)));
+    }
+
     try {
-      const response = await fetch(contactUrl, {
-        method: 'POST',
-        body: new FormData(event.currentTarget),
-      });
+      const response = await fetch(contactUrl, { method: 'POST', body });
 
       setState(response.ok ? 'sent' : 'failed');
     }
@@ -86,6 +99,21 @@ export const SendableForm: React.FC<SendableFormProps> = ({
         className={classNames(isSent && 'invisible')}
       >
         <input type="hidden" name="form" value={form} />
+        {trapsSpam && (
+          <div
+            aria-hidden
+            className="absolute -left-[9999px] size-px overflow-hidden"
+          >
+            <label htmlFor="contact-website">Leave this field empty</label>
+            <input
+              id="contact-website"
+              name="website"
+              type="text"
+              tabIndex={-1}
+              autoComplete="off"
+            />
+          </div>
+        )}
         {children}
         {state === 'failed' && (
           <p role="alert" className="type-body mt-6 text-pca-red-600">

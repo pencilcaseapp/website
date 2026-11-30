@@ -34,11 +34,24 @@ describe('ContactForm', () => {
     expect(url).toBe('http://localhost:3000/contact');
     expect(Object.fromEntries(init.body)).toEqual({
       form: 'message',
+      website: '',
       email: 'ada@example.com',
       message: 'Hello there',
+      elapsed: expect.stringMatching(/^\d+$/),
     });
     expect(screen.getByLabelText('Your message').closest('form'))
       .toHaveAttribute('inert');
+  });
+
+  it('hides the spam trap from people', () => {
+    render(<ContactForm />, { wrapper: MemoryRouter });
+
+    expect(screen.getByRole('textbox', { name: 'Your message' }))
+      .toBeInTheDocument();
+    expect(screen.queryByRole('textbox', { name: 'Leave this field empty' }))
+      .not.toBeInTheDocument();
+    expect(screen.getByLabelText('Leave this field empty'))
+      .toHaveAttribute('tabindex', '-1');
   });
 
   it.each([
