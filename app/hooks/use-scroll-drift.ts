@@ -1,4 +1,6 @@
 import { useEffect, useRef } from 'react';
+import { prefersReducedMotion } from '~/utils/motion';
+import { onScrollFrame } from '~/utils/scroll-frame';
 
 const DRIFT_DISTANCE = 600;
 const MAX_DRIFT_REM = 4;
@@ -23,28 +25,19 @@ export function useScrollDrift<T extends HTMLElement>() {
     if (
       !element
       || hasScrollTimeline()
-      || window.matchMedia('(prefers-reduced-motion: reduce)').matches
+      || prefersReducedMotion()
     ) {
       return;
     }
 
-    let frame = 0;
     const update = () => {
-      frame = 0;
       const progress = Math.min(1, window.scrollY / DRIFT_DISTANCE);
       element.style.translate = `0 ${(progress * MAX_DRIFT_REM).toFixed(3)}rem`;
     };
-    const onScroll = () => {
-      frame ||= requestAnimationFrame(update);
-    };
 
     update();
-    window.addEventListener('scroll', onScroll, { passive: true });
 
-    return () => {
-      window.removeEventListener('scroll', onScroll);
-      cancelAnimationFrame(frame);
-    };
+    return onScrollFrame(update);
   }, []);
 
   return ref;

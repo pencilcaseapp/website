@@ -1,9 +1,9 @@
 import { Contact } from '~/components/contact/contact';
 import { PageLayout } from '~/components/page-layout/page-layout';
-import { pageMeta } from '~/utils/meta';
+import { pageMeta, pageTitle } from '~/utils/meta';
 
 export const meta = () => pageMeta({
-  title: 'Contact – pencil case',
+  title: pageTitle('Contact'),
   description:
     'Questions, ideas, a bug? Write to us and we’ll get back to you.',
   path: '/contact',

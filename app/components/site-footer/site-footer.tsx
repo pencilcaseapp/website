@@ -1,7 +1,6 @@
 import classNames from 'classnames';
 import { Link } from 'react-router';
 import {
-  APP_URL,
   CONTACT_EMAIL,
   FOOTER_LINKS,
   LEGAL_LINKS,
@@ -10,7 +9,7 @@ import { Button } from '~/ui/button/button';
 import { Container } from '~/ui/container/container';
 import { Eyes } from '~/ui/eyes/eyes';
 import { Logo } from '~/ui/logo/logo';
-import { plausibleEvent } from '~/utils/analytics';
+import { GetStartedButton } from '../get-started-button/get-started-button';
 
 const TILTS = [
   '-rotate-2',
@@ -62,20 +61,13 @@ export const SiteFooter: React.FC = () => (
           </li>
         ))}
         <li>
-          <Button
-            as="a"
-            href={APP_URL}
+          <GetStartedButton
+            location="footer"
             colorLight="pop-yellow"
             size="compact"
             outlineColor="white"
-            className={classNames(
-              PILL,
-              'rotate-2',
-              plausibleEvent('Get started', { location: 'footer' }),
-            )}
-          >
-            Get started
-          </Button>
+            className={classNames(PILL, 'rotate-2')}
+          />
         </li>
       </ul>
       <div className="mt-12">

@@ -1,9 +1,9 @@
 import { PrivacyPolicy } from '~/components/privacy-policy/privacy-policy';
 import { PageLayout } from '~/components/page-layout/page-layout';
-import { pageMeta } from '~/utils/meta';
+import { pageMeta, pageTitle } from '~/utils/meta';
 
 export const meta = () => pageMeta({
-  title: 'Privacy Policy – pencil case',
+  title: pageTitle('Privacy Policy'),
   description:
     'What pencil case stores about you, why, and for how long. No tracking, hosted in the EU.',
   path: '/privacy',

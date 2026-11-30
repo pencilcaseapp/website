@@ -1,13 +1,12 @@
 import classNames from 'classnames';
 import { useRef, useState } from 'react';
-import { APP_URL } from '~/constants/links';
 import { FEATURES } from '~/constants/features';
 import { useCarousel } from '~/hooks/use-carousel';
-import { Button } from '~/ui/button/button';
 import { Container } from '~/ui/container/container';
 import { Icon } from '~/ui/icon/icon';
+import { FOCUS_RING } from '~/ui/focus-ring/focus-ring';
+import { GetStartedButton } from '../get-started-button/get-started-button';
 import { FeatureCard } from './feature-card';
-import { plausibleEvent } from '~/utils/analytics';
 
 const ROW_ID = 'feature-row';
 
@@ -44,16 +43,7 @@ export const Features: React.FC = () => {
               {' '}
               <span className="sm:block">These five are just the start.</span>
             </p>
-            <Button
-              as="a"
-              href={APP_URL}
-              className={classNames(
-                'mt-8',
-                plausibleEvent('Get started', { location: 'features' }),
-              )}
-            >
-              Get started
-            </Button>
+            <GetStartedButton location="features" className="mt-8" />
           </div>
         </Container>
         <div className="relative mt-10 lg:mt-16">
@@ -119,8 +109,7 @@ const StepButton: React.FC<StepButtonProps> = ({
       'shadow-[0_0_0_3px_var(--color-pca-white)] hover:bg-pca-grey-800',
       'transition-[opacity,scale] duration-200 ease-out active:scale-[0.96]',
       'motion-reduce:transition-none',
-      'focus-visible:outline-2 focus-visible:outline-offset-2',
-      'focus-visible:outline-pca-grey-900',
+      FOCUS_RING,
       hidden && 'pointer-events-none scale-75 opacity-0',
       direction > 0 ? 'right-3 lg:right-6' : 'left-3 lg:left-6',
     )}

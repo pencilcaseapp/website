@@ -6,6 +6,7 @@ import {
   type HelpArticle,
   type HelpArticleLink,
   type HelpSection,
+  type HelpSectionInfo,
 } from '~/constants/help';
 
 const FILES = import.meta.glob<string>('../content/help/*.md', {
@@ -115,8 +116,29 @@ function withoutPositions<T extends Nodes>(node: T): T {
 export const parseHelpMarkdown = (text: string): Root =>
   withoutPositions(fromMarkdown(text));
 
-/** What the article page draws, or nothing for an unknown slug. */
+/** What the article page draws. */
+export interface HelpArticlePage {
+  article: HelpArticleLink;
+  summary: Root;
+  body: Root;
+  description: string;
+  section: HelpSectionInfo;
+  related: HelpArticleLink[];
+}
+
+const PAGES = new Map<string, HelpArticlePage>();
+
+/**
+ * The page of an article, or nothing for an unknown slug. The files never
+ * change while the server runs, so each article is parsed once.
+ */
 export function getHelpArticlePage(slug: string) {
+  const cached = PAGES.get(slug);
+
+  if (cached) {
+    return cached;
+  }
+
   const found = findHelpArticle(slug);
 
   if (!found) {
@@ -124,14 +146,18 @@ export function getHelpArticlePage(slug: string) {
   }
 
   const { article, section } = found;
-
-  return {
-    article: { slug: article.slug, question: article.question },
+  const page: HelpArticlePage = {
+    article: toLink(article),
     summary: parseHelpMarkdown(article.summary),
     body: parseHelpMarkdown(article.body),
+    description: stripMarkdown(article.summary),
     section,
     related: relatedHelpArticles(article),
   };
+
+  PAGES.set(slug, page);
+
+  return page;
 }
 
 /** The text of some Markdown without its marks, for a description. */

@@ -1,18 +1,19 @@
 import classNames from 'classnames';
 import { useEffect, useRef, useState } from 'react';
-import { Link } from 'react-router';
+import { href, Link } from 'react-router';
 import { CONTACT_EMAIL } from '~/constants/links';
 import { useConfig } from '~/hooks/use-config';
 import { Button } from '~/ui/button/button';
 import { TextLink } from '~/ui/text-link/text-link';
+import { FOCUS_RING } from '~/ui/focus-ring/focus-ring';
 
 /** The look of a text field, a text area or a date field in the form. */
 export const FIELD = classNames(
   'mt-3 block w-full rounded-2xl bg-pca-white px-5 text-[1.125rem]',
   'leading-normal text-pca-grey-900 transition-[box-shadow] duration-150',
   'ease-out hover:shadow-[inset_0_0_0_1px_rgb(0_0_0/0.12)]',
-  'motion-reduce:transition-none focus-visible:outline-2',
-  'focus-visible:outline-offset-2 focus-visible:outline-pca-grey-900',
+  'motion-reduce:transition-none',
+  FOCUS_RING,
 );
 
 type SendState = 'idle' | 'sending' | 'sent' | 'failed';
@@ -138,7 +139,7 @@ export const SendableForm: React.FC<SendableFormProps> = ({
           {' '}
           More in our
           {' '}
-          <TextLink as={Link} to="/privacy">privacy policy</TextLink>
+          <TextLink as={Link} to={href('/privacy')}>privacy policy</TextLink>
           .
         </p>
       </form>

@@ -1,7 +1,7 @@
 import { Help } from '~/components/help/help';
 import { PageLayout } from '~/components/page-layout/page-layout';
 import { getHelpSections } from '~/utils/help.server';
-import { pageMeta } from '~/utils/meta';
+import { pageMeta, pageTitle } from '~/utils/meta';
 import type { Route } from './+types/help';
 
 export function loader() {
@@ -9,7 +9,7 @@ export function loader() {
 }
 
 export const meta = () => pageMeta({
-  title: 'Help – pencil case',
+  title: pageTitle('Help'),
   description:
     'Answers to questions about pencil case, and a way to write to us.',
   path: '/help',

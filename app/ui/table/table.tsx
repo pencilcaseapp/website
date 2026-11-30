@@ -1,4 +1,5 @@
 import classNames from 'classnames';
+import { FOCUS_RING } from '../focus-ring/focus-ring';
 
 export interface TableColumn {
   label: React.ReactNode;
@@ -35,8 +36,7 @@ export const Table: React.FC<TableProps> = ({ label, columns, rows }) => (
       'lg:-mr-30 lg:-ml-6 lg:px-6',
       'max-lg:overflow-x-auto max-lg:[scrollbar-width:thin]',
       'max-sm:-mx-4 max-sm:rounded-none',
-      'focus-visible:outline-2 focus-visible:outline-offset-2',
-      'focus-visible:outline-pca-grey-900',
+      FOCUS_RING,
     )}
   >
     <table className="type-body w-full border-collapse text-left max-lg:min-w-[34rem] lg:table-fixed">

@@ -1,4 +1,6 @@
 import { useEffect, useRef } from 'react';
+import { prefersReducedMotion } from '~/utils/motion';
+import { onScrollFrame } from '~/utils/scroll-frame';
 
 const PANEL = '.stack-panel';
 
@@ -42,15 +44,13 @@ export function useStackedPanels<T extends HTMLElement>() {
     if (
       panels.length < 2
       || hasViewTimeline()
-      || window.matchMedia('(prefers-reduced-motion: reduce)').matches
+      || prefersReducedMotion()
     ) {
       return;
     }
 
     const leaving = panels.slice(0, -1);
-    let frame = 0;
     const update = () => {
-      frame = 0;
       const height = window.innerHeight;
       leaving.forEach((panel, index) => {
         const next = panels[index + 1].getBoundingClientRect().top;
@@ -58,20 +58,11 @@ export function useStackedPanels<T extends HTMLElement>() {
         panel.style.setProperty('--leave', leave.toFixed(3));
       });
     };
-    const onScroll = () => {
-      frame ||= requestAnimationFrame(update);
-    };
 
     leaving.forEach(panel => panel.dataset.leaveFallback = '');
     update();
-    window.addEventListener('scroll', onScroll, { passive: true });
-    window.addEventListener('resize', onScroll);
 
-    return () => {
-      window.removeEventListener('scroll', onScroll);
-      window.removeEventListener('resize', onScroll);
-      cancelAnimationFrame(frame);
-    };
+    return onScrollFrame(update, { resize: true });
   }, []);
 
   return ref;

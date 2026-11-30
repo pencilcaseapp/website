@@ -1,4 +1,5 @@
 import { useEffect, useState, type RefObject } from 'react';
+import { prefersReducedMotion } from '~/utils/motion';
 
 /**
  * Whether a horizontal scroller sits at its start or its end, and `step`,
@@ -50,10 +51,9 @@ export function useCarousel(
       : offsets.reverse().find(offset => offset < -2);
     if (offset === undefined) return;
 
-    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
     scroller.scrollBy({
       left: offset,
-      behavior: reduce.matches ? 'auto' : 'smooth',
+      behavior: prefersReducedMotion() ? 'auto' : 'smooth',
     });
   };
 

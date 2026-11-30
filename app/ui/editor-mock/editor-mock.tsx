@@ -2,6 +2,7 @@ import classNames from 'classnames';
 import { Icon } from '../icon/icon';
 import type { IconName } from '../icon/icons';
 import { LogoMark } from '../logo/logo-mark';
+import { FOCUS_RING } from '../focus-ring/focus-ring';
 
 const TOOLBAR_GROUPS: IconName[][] = [
   ['h1', 'h2', 'h3'],
@@ -159,9 +160,8 @@ const BrowserBar: React.FC<EditorMockProps> = ({ onWindowAction }) => (
                 className={classNames(
                   'relative grid size-3 place-items-center rounded-full',
                   'before:absolute before:-inset-x-[3px] before:-inset-y-3.5',
-                  'active:brightness-90 focus-visible:outline-2',
-                  'focus-visible:outline-offset-2',
-                  'focus-visible:outline-pca-grey-900',
+                  'active:brightness-90',
+                  FOCUS_RING,
                   button.color,
                 )}
               >

@@ -1,5 +1,6 @@
 import classNames from 'classnames';
 import type { PolymorphicComponentPropWithRef } from '../polymorphic-types/polymorphic-types';
+import { FOCUS_RING } from '../focus-ring/focus-ring';
 
 export type TextLinkProps<C extends React.ElementType>
   = PolymorphicComponentPropWithRef<C, { className?: string }>;
@@ -26,8 +27,7 @@ export function TextLink<C extends React.ElementType = 'a'>({
         'transition-colors duration-150 ease-out',
         'hover:text-[color-mix(in_oklab,currentColor_60%,transparent)]',
         'motion-reduce:transition-none',
-        'focus-visible:outline-2 focus-visible:outline-offset-2',
-        'focus-visible:outline-pca-grey-900',
+        FOCUS_RING,
         className,
       )}
       {...props}

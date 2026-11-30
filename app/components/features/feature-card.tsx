@@ -1,9 +1,8 @@
 import classNames from 'classnames';
-import { APP_URL } from '~/constants/links';
 import type { Feature } from '~/constants/features';
-import { Button } from '~/ui/button/button';
 import { Icon } from '~/ui/icon/icon';
-import { plausibleEvent } from '~/utils/analytics';
+import { FOCUS_RING } from '~/ui/focus-ring/focus-ring';
+import { GetStartedButton } from '../get-started-button/get-started-button';
 
 const LOOKS = [
   {
@@ -28,11 +27,6 @@ const LOOKS = [
 // The card's name: as large as the longest one ("Collaborate") can be on
 // a narrow phone without reaching the strip the next card lies over.
 const TITLE = 'type-title text-[clamp(1.25rem,6.4vw,2rem)]';
-
-const FOCUS_RING = classNames(
-  'focus-visible:outline-2 focus-visible:outline-offset-2',
-  'focus-visible:outline-pca-grey-900',
-);
 
 export interface FeatureCardProps {
   feature: Feature;
@@ -150,17 +144,11 @@ export const FeatureCard: React.FC<FeatureCardProps> = ({
             ))}
           </ul>
           <div className="relative z-10 mt-auto pt-8">
-            <Button
-              as="a"
-              href={APP_URL}
+            <GetStartedButton
+              location="feature card"
               size="medium"
-              className={classNames(
-                'w-full',
-                plausibleEvent('Get started', { location: 'feature card' }),
-              )}
-            >
-              Get started
-            </Button>
+              className="w-full"
+            />
           </div>
         </div>
       </div>

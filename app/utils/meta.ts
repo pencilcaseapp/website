@@ -5,6 +5,9 @@ import { QUESTIONS } from '~/constants/questions';
 
 export const SITE_NAME = 'pencil case';
 
+/** The title of every page but the startpage: its name, then ours. */
+export const pageTitle = (name: string) => `${name} – ${SITE_NAME}`;
+
 /** The picture messengers and social networks show for a shared link. */
 export const SHARE_IMAGE = {
   url: `${SITE_URL}/share-image.png`,

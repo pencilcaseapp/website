@@ -6,6 +6,7 @@ import { helpArticleHref, helpArticleMarkdownHref } from './help';
 import {
   findHelpArticle,
   getHelpArticleMarkdown,
+  getHelpArticlePage,
   getHelpSections,
   HELP_ARTICLES,
   relatedHelpArticles,
@@ -121,6 +122,15 @@ describe('help articles', () => {
       .toMatch(/^# How do I sign in\?\n\nEnter your e-mail address/);
     expect(getHelpArticleMarkdown(getArticle('saving')))
       .toMatch(/every change is saved by itself, a moment after you make it\.\n$/);
+  });
+
+  it('parses the page of an article once', () => {
+    const page = getHelpArticlePage('sign-in');
+
+    expect(page?.article.question).toBe('How do I sign in?');
+    expect(page?.description).toMatch(/^Enter your e-mail address/);
+    expect(getHelpArticlePage('sign-in')).toBe(page);
+    expect(getHelpArticlePage('no-such-article')).toBeUndefined();
   });
 
   it('strips the marks for a description', () => {

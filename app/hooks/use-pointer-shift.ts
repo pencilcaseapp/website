@@ -17,7 +17,10 @@ export function usePointerShift(
       return;
     }
 
-    const follow = (event: PointerEvent) => {
+    let frame = 0;
+    let pointerX = 0;
+    const update = () => {
+      frame = 0;
       const element = ref.current;
 
       if (!element) {
@@ -26,14 +29,21 @@ export function usePointerShift(
 
       const { left, width } = element.getBoundingClientRect();
       const offset
-        = (event.clientX - (left + width / 2)) / (window.innerWidth / 2);
+        = (pointerX - (left + width / 2)) / (window.innerWidth / 2);
       const shift = Math.max(-1, Math.min(1, offset)) * maxShift;
 
       element.style.setProperty('--pointer-shift', `${shift}px`);
     };
+    const follow = (event: PointerEvent) => {
+      pointerX = event.clientX;
+      frame ||= requestAnimationFrame(update);
+    };
 
     window.addEventListener('pointermove', follow);
 
-    return () => window.removeEventListener('pointermove', follow);
+    return () => {
+      window.removeEventListener('pointermove', follow);
+      cancelAnimationFrame(frame);
+    };
   }, [ref, maxShift]);
 }
