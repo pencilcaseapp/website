@@ -1,23 +1,18 @@
 import { data, href } from 'react-router';
 import { HelpArticle } from '~/components/help-article/help-article';
 import { PageLayout } from '~/components/page-layout/page-layout';
-import {
-  findHelpArticle,
-  getHelpArticlePage,
-  stripMarkdown,
-} from '~/utils/help.server';
+import { getHelpArticlePage } from '~/utils/help.server';
 import { pageMeta, pageTitle } from '~/utils/meta';
 import type { Route } from './+types/help-article';
 
 export function loader({ params }: Route.LoaderArgs) {
   const page = getHelpArticlePage(params.slug);
-  const article = findHelpArticle(params.slug)?.article;
 
-  if (!page || !article) {
+  if (!page) {
     throw data(null, { status: 404 });
   }
 
-  return { ...page, description: stripMarkdown(article.summary) };
+  return page;
 }
 
 export function meta({ loaderData }: Route.MetaArgs) {
