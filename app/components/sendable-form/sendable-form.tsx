@@ -1,6 +1,6 @@
 import classNames from 'classnames';
 import { useEffect, useRef, useState } from 'react';
-import { Link } from 'react-router';
+import { href, Link } from 'react-router';
 import { CONTACT_EMAIL } from '~/constants/links';
 import { useConfig } from '~/hooks/use-config';
 import { Button } from '~/ui/button/button';
@@ -139,7 +139,7 @@ export const SendableForm: React.FC<SendableFormProps> = ({
           {' '}
           More in our
           {' '}
-          <TextLink as={Link} to="/privacy">privacy policy</TextLink>
+          <TextLink as={Link} to={href('/privacy')}>privacy policy</TextLink>
           .
         </p>
       </form>
