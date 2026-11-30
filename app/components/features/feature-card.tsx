@@ -1,10 +1,8 @@
 import classNames from 'classnames';
-import { APP_URL } from '~/constants/links';
 import type { Feature } from '~/constants/features';
-import { Button } from '~/ui/button/button';
 import { Icon } from '~/ui/icon/icon';
 import { FOCUS_RING } from '~/ui/focus-ring/focus-ring';
-import { plausibleEvent } from '~/utils/analytics';
+import { GetStartedButton } from '../get-started-button/get-started-button';
 
 const LOOKS = [
   {
@@ -146,17 +144,11 @@ export const FeatureCard: React.FC<FeatureCardProps> = ({
             ))}
           </ul>
           <div className="relative z-10 mt-auto pt-8">
-            <Button
-              as="a"
-              href={APP_URL}
+            <GetStartedButton
+              location="feature card"
               size="medium"
-              className={classNames(
-                'w-full',
-                plausibleEvent('Get started', { location: 'feature card' }),
-              )}
-            >
-              Get started
-            </Button>
+              className="w-full"
+            />
           </div>
         </div>
       </div>
