@@ -2,6 +2,7 @@ import classNames from 'classnames';
 import { useEffect, useRef, useState } from 'react';
 import { useElementWidth } from '~/hooks/use-element-width';
 import { playGenie } from '~/utils/genie';
+import { prefersReducedMotion } from '~/utils/motion';
 import { EditorMock, type WindowAction } from '~/ui/editor-mock/editor-mock';
 import { HandNote } from '~/ui/hand-note/hand-note';
 import { Icon } from '~/ui/icon/icon';
@@ -90,7 +91,7 @@ export const ResizableWindow: React.FC = () => {
     const icon = dockIconRef.current;
 
     if (
-      window.matchMedia('(prefers-reduced-motion: reduce)').matches
+      prefersReducedMotion()
       || !stage || !frame || !shell || !icon
     ) {
       return false;

@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { onScrollFrame } from '~/utils/scroll-frame';
 
 /**
  * The last of the given `/#section` links whose section has scrolled into
@@ -27,21 +28,9 @@ export function useActiveSection(hrefs: readonly string[]) {
       setActive(current);
     };
 
-    let frame = 0;
-    const onScroll = () => {
-      frame ||= requestAnimationFrame(() => {
-        frame = 0;
-        update();
-      });
-    };
-
     update();
-    window.addEventListener('scroll', onScroll, { passive: true });
 
-    return () => {
-      window.removeEventListener('scroll', onScroll);
-      cancelAnimationFrame(frame);
-    };
+    return onScrollFrame(update);
   }, [key]);
 
   return active;
