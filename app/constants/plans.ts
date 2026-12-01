@@ -1,6 +1,7 @@
 import { APP_URL, CHECKOUT_URL } from './links';
 
 export const FREE_DOCUMENT_LIMIT = 5;
+export const FREE_FOLDER_LIMIT = 2;
 
 export interface PlanPoint {
   label: string;
@@ -33,9 +34,15 @@ export const PLANS: Plan[] = [
     name: 'Free',
     price: '0 €',
     period: 'for life',
-    lead: `${FREE_DOCUMENT_LIMIT} documents, everything else included.`,
+    lead: `${FREE_DOCUMENT_LIMIT} documents and ${FREE_FOLDER_LIMIT} folders, `
+      + 'everything else included.',
     points: [
       { highlight: String(FREE_DOCUMENT_LIMIT), label: 'docs', included: true },
+      {
+        highlight: String(FREE_FOLDER_LIMIT),
+        label: 'folders',
+        included: true,
+      },
       { label: 'Access control for collaboration', included: false },
       ...SHARED_POINTS,
       { label: 'Support small tech', included: false },
@@ -49,9 +56,10 @@ export const PLANS: Plan[] = [
     name: 'Pro',
     price: '25 €',
     period: 'a year',
-    lead: 'As many documents as you can write.',
+    lead: 'As many documents and folders as you like.',
     points: [
       { highlight: 'Unlimited', label: 'docs', included: true },
+      { highlight: 'Unlimited', label: 'folders', included: true },
       { label: 'Access control for collaboration', included: true },
       ...SHARED_POINTS,
       { label: 'Support small tech', included: true },

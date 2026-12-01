@@ -1,4 +1,4 @@
-import { FREE_DOCUMENT_LIMIT } from './plans';
+import { FREE_DOCUMENT_LIMIT, FREE_FOLDER_LIMIT } from './plans';
 
 export interface Question {
   id: string;
@@ -10,12 +10,12 @@ export const QUESTIONS: Question[] = [
   {
     id: 'subscription',
     question: 'Do I need a subscription?',
-    answer: `No. Free gives you ${FREE_DOCUMENT_LIMIT} documents for life, with sharing by link, live collaboration and every editor feature. Pro is for when you want more than ${FREE_DOCUMENT_LIMIT}.`,
+    answer: `No. Free gives you ${FREE_DOCUMENT_LIMIT} documents and ${FREE_FOLDER_LIMIT} folders for life, with sharing by link, live collaboration and every editor feature. Pro is for when you want more.`,
   },
   {
     id: 'pro',
     question: 'What do I get with Pro?',
-    answer: 'As many documents as you like, and inviting people by e-mail, each with their own say over whether they can view or edit. The editor, sharing by link and live collaboration are the same on both plans.',
+    answer: 'As many documents and folders as you like, and inviting people by e-mail, each with their own say over whether they can view or edit. The editor, sharing by link and live collaboration are the same on both plans.',
   },
   {
     id: 'payment',
