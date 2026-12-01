@@ -2,11 +2,11 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { action } from './api-event';
 
-function post(headers: Record<string, string>) {
+function post(headers: Record<string, string>, body = '{"n":"pageview"}') {
   const request = new Request('https://pencilcase.app/api/event', {
     method: 'POST',
     headers,
-    body: '{"n":"pageview"}',
+    body,
   });
 
   return action({ request } as Parameters<typeof action>[0]);
@@ -40,5 +40,25 @@ describe('/api/event', () => {
     });
     expect(response.status).toBe(202);
     expect(response.headers.get('Cache-Control')).toBe('no-store');
+  });
+
+  it('passes nothing on that is larger than an event', async () => {
+    const fetch = vi.fn();
+    vi.stubGlobal('fetch', fetch);
+
+    const response = await post({}, 'a'.repeat(9000));
+
+    expect(response.status).toBe(413);
+    expect(fetch).not.toHaveBeenCalled();
+  });
+
+  it('refuses a request that announces a larger body', async () => {
+    const fetch = vi.fn();
+    vi.stubGlobal('fetch', fetch);
+
+    const response = await post({ 'Content-Length': '9000' });
+
+    expect(response.status).toBe(413);
+    expect(fetch).not.toHaveBeenCalled();
   });
 });
