@@ -1,7 +1,7 @@
 import { render, screen, within } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
 import { MemoryRouter } from 'react-router';
-import { FREE_DOCUMENT_LIMIT } from '~/constants/plans';
+import { FREE_DOCUMENT_LIMIT, FREE_FOLDER_LIMIT } from '~/constants/plans';
 import { QUESTIONS } from '~/constants/questions';
 import { Pricing } from './pricing';
 
@@ -17,12 +17,13 @@ describe('Pricing', () => {
     expect(within(getPlan('Pro')).getByText('25€')).toBeInTheDocument();
   });
 
-  it('tells how many docs are free', () => {
+  it('tells how many docs and folders are free', () => {
     render(<Pricing />, { wrapper: MemoryRouter });
 
-    expect(within(getPlan('Free'))
-      .getByText(`${FREE_DOCUMENT_LIMIT} documents, everything else included.`))
-      .toBeInTheDocument();
+    expect(within(getPlan('Free')).getByText(
+      `${FREE_DOCUMENT_LIMIT} documents and ${FREE_FOLDER_LIMIT} folders, `
+      + 'everything else included.',
+    )).toBeInTheDocument();
   });
 
   it('tells screen readers what the free plan leaves out', () => {
