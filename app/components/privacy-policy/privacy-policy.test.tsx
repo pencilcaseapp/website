@@ -6,8 +6,8 @@ describe('PrivacyPolicy', () => {
   it('shows the version', () => {
     render(<PrivacyPolicy />);
 
-    expect(screen.getByText('23 November 2026'))
-      .toHaveAttribute('datetime', '2026-11-23');
+    expect(screen.getByText('15 December 2026'))
+      .toHaveAttribute('datetime', '2026-12-15');
   });
 
   it('numbers the sections', () => {

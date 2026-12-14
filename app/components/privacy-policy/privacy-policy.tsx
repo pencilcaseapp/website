@@ -337,6 +337,11 @@ export const PrivacyPolicy: React.FC = () => (
         same document sees each other’s name or email.
       </LegalParagraph>
       <LegalParagraph>
+        Everyone in a folder you share sees the documents in it and each
+        other’s name or email. These documents belong to everyone in the
+        folder alike.
+      </LegalParagraph>
+      <LegalParagraph>
         We disclose data to authorities only when the law requires it.
       </LegalParagraph>
     </LegalSection>
@@ -348,6 +353,12 @@ export const PrivacyPolicy: React.FC = () => (
         in our apps. We then keep your account, documents and images for 30
         days and delete them permanently afterwards, unless the law requires
         us to keep something longer.
+      </LegalParagraph>
+      <LegalParagraph>
+        Documents in a folder you share with others are the exception. They
+        stay with the other people in the folder when you leave it, are
+        removed from it or delete your account, including the ones you
+        created.
       </LegalParagraph>
       <Table
         label="When other data is deleted"
