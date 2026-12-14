@@ -30,7 +30,7 @@ describe('Pricing', () => {
     render(<Pricing />, { wrapper: MemoryRouter });
 
     expect(within(getPlan('Free')).getAllByText('(not included)'))
-      .toHaveLength(2);
+      .toHaveLength(3);
     expect(within(getPlan('Pro')).queryByText('(not included)'))
       .not.toBeInTheDocument();
   });

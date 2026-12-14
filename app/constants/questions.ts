@@ -15,7 +15,7 @@ export const QUESTIONS: Question[] = [
   {
     id: 'pro',
     question: 'What do I get with Pro?',
-    answer: 'As many documents and folders as you like, and inviting people by e-mail, each with their own say over whether they can view or edit. The editor, sharing by link and live collaboration are the same on both plans.',
+    answer: 'As many documents and folders as you like, and inviting people by e-mail, to a document with their own say over whether they can view or edit, or to a whole folder. The editor, sharing by link and live collaboration are the same on both plans.',
   },
   {
     id: 'payment',
