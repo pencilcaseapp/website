@@ -10,7 +10,7 @@ related:
 
 Everyone in the folder, alike. Each of you can open, edit, share, move and delete every document in it, rename the folder and take people out of it.
 
-Moving a document into a shared folder hands it to everyone in it, so the app asks first. Taking a document out makes it yours alone, and the others lose it at once.
+Moving a document into a shared folder hands it to everyone in it. **Undo** in the message that follows moves it back. Taking a document out makes it yours alone, and the others lose it at once.
 
 A document deleted from a shared folder shows in **Deleted** for everyone in the folder, and any of you can restore it for 30 days.
 
