@@ -4,7 +4,7 @@ section: writing
 order: 2
 ---
 
-Yes. Type the Markdown as you write and it turns into formatting on the spot.
+Yes. Type the Markdown as you write and it turns into formatting on the spot. You can also paste Markdown, and it gets formatted the same way.
 
 At the start of a line, followed by a space:
 
